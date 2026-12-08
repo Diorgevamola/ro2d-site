@@ -281,5 +281,34 @@
 
 <div class="sticky"><span><b>14,90 €</b> · pago único</span><a href="https://pay.hotmart.com/K108448589X" rel="noopener">Quiero mi plan</a></div>
 <script src="consent.js"></script>
+<script id="dr-clarity">
+(function () {
+  var loaded = false;
+  function loadClarity() {
+    if (loaded) return;
+    loaded = true;
+    window.clarity = window.clarity || function () {
+      (window.clarity.q = window.clarity.q || []).push(arguments);
+    };
+    window.clarity("consentv2", {
+      analytics_Storage: "denied",
+      ad_Storage: "denied"
+    });
+    var tag = document.createElement("script");
+    tag.async = true;
+    tag.src = "https://www.clarity.ms/tag/zpuhqs5zme";
+    var firstScript = document.getElementsByTagName("script")[0];
+    firstScript.parentNode.insertBefore(tag, firstScript);
+  }
+  document.addEventListener("click", function (event) {
+    if (event.target.id === "p72y") loadClarity();
+  });
+  try {
+    if (localStorage.getItem("p72_consent") === "yes") loadClarity();
+  } catch (error) {
+    // The consent button still works if browser storage is unavailable.
+  }
+})();
+</script>
 </body>
 </html>
