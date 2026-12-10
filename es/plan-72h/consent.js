@@ -4,6 +4,7 @@
 (function () {
   var PIXEL_ID = "1929265708237978"; // Pixel Plan 72h
   var KEY = "p72_consent";
+  var noBanner = document.currentScript.hasAttribute("data-p72-no-banner");
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
 
@@ -36,7 +37,7 @@
 
   function init() {
     var c = get();
-    if (c === "yes") loadPixel();
+    if (noBanner || c === "yes") loadPixel();
     else if (c !== "no") banner();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();

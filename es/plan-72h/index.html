@@ -157,7 +157,7 @@
           <strong>14,90 €</strong><small>Pago único · descarga inmediata</small>
         </div>
         <!-- checkout Hotmart ligado -->
-        <a class="btn" href="https://pay.hotmart.com/K108448589X" rel="noopener">Quiero mi Plan 72h</a>
+        <a class="btn" href="#oferta-final">Quiero mi Plan 72h</a>
         <p class="note">Sin suscripción. Lo recibís por correo en cuanto se confirma el pago.</p>
         <div class="gar">
           <div class="d"><div><b>7</b><span>DÍAS</span></div></div>
@@ -223,7 +223,7 @@
       <figure><img src="img/p042.jpg" alt="Página: línea de tiempo de las 72 horas" loading="lazy"><figcaption><b>Pág. 42</b> · Línea de tiempo de las 72 horas</figcaption></figure>
       <figure><img src="img/p045.jpg" alt="Página: lista de compras por prioridad" loading="lazy"><figcaption><b>Pág. 45</b> · Lista de compras por prioridad</figcaption></figure>
     </div>
-    <p style="margin:1.3rem 0 0"><a class="btn" href="https://pay.hotmart.com/K108448589X" rel="noopener" style="max-width:420px;margin-inline:auto">Quiero mi Plan 72h</a></p>
+    <p style="margin:1.3rem 0 0"><a class="btn" href="#oferta-final" style="max-width:420px;margin-inline:auto">Quiero mi Plan 72h</a></p>
   </section>
 
   <section class="sec">
@@ -262,7 +262,7 @@
     <details><summary>¿Es un producto oficial?</summary><p>No. Es un producto independiente, de carácter educativo y preventivo. En una emergencia real, seguid siempre las instrucciones de los servicios oficiales.</p></details>
   </section>
 
-  <section class="sec cta-final">
+  <section class="sec cta-final" id="oferta-final">
     <h2>Preparar el plan lleva una tarde. Improvisarlo, mucho más.</h2>
     <p class="sub">125 páginas para que cada persona de la casa sepa qué hacer, dónde están las cosas y a quién llamar.</p>
     <a class="btn" href="https://pay.hotmart.com/K108448589X" rel="noopener">Quiero mi Plan 72h</a>
@@ -279,8 +279,8 @@
   </div>
 </footer>
 
-<div class="sticky"><span><b>14,90 €</b> · pago único</span><a href="https://pay.hotmart.com/K108448589X" rel="noopener">Quiero mi plan</a></div>
-<script src="consent.js"></script>
+<div class="sticky"><span><b>14,90 €</b> · pago único</span><a href="#oferta-final">Quiero mi plan</a></div>
+<script src="consent.js" data-p72-no-banner></script>
 <script id="dr-clarity">
 (function () {
   var loaded = false;
@@ -300,14 +300,7 @@
     var firstScript = document.getElementsByTagName("script")[0];
     firstScript.parentNode.insertBefore(tag, firstScript);
   }
-  document.addEventListener("click", function (event) {
-    if (event.target.id === "p72y") loadClarity();
-  });
-  try {
-    if (localStorage.getItem("p72_consent") === "yes") loadClarity();
-  } catch (error) {
-    // The consent button still works if browser storage is unavailable.
-  }
+  loadClarity();
 })();
 </script>
 </body>
